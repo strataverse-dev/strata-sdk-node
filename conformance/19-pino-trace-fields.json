@@ -1,0 +1,38 @@
+{
+  "name": "a logger's line with the trace becomes a log line with it",
+  "loggerLines": [
+    {
+      "level": 30,
+      "msg": "traced",
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "span_id": "00f067aa0ba902b7",
+      "trace_flags": "01"
+    },
+    {
+      "level": 30,
+      "msg": "plain"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      2
+    ],
+    "sent": 2,
+    "dropped": 0,
+    "messages": [
+      "traced",
+      "plain"
+    ],
+    "items": [
+      {
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "span_id": "00f067aa0ba902b7"
+      },
+      {
+        "trace_id": null,
+        "span_id": null
+      }
+    ]
+  }
+}

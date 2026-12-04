@@ -1,0 +1,45 @@
+{
+  "name": "an event carries the active trace; a given one wins, without the other's span",
+  "track": [
+    {
+      "event": "inside",
+      "context": {
+        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "spanId": "00f067aa0ba902b7"
+      }
+    },
+    {
+      "event": "outside"
+    },
+    {
+      "event": "given",
+      "context": {
+        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "spanId": "00f067aa0ba902b7"
+      },
+      "traceId": "5b8efff798038103d269b633813fc60c"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      3
+    ],
+    "sent": 3,
+    "dropped": 0,
+    "items": [
+      {
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "span_id": "00f067aa0ba902b7"
+      },
+      {
+        "trace_id": null,
+        "span_id": null
+      },
+      {
+        "trace_id": "5b8efff798038103d269b633813fc60c",
+        "span_id": null
+      }
+    ]
+  }
+}

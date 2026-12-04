@@ -1,0 +1,37 @@
+name: publish
+
+# Publishes @strataverse/sdk to npm. By hand only: Actions → publish → Run workflow. The version is the one in
+# package.json: bump it first. With "dry run" on (the default) everything is tested and built, and nothing is published.
+# Needed once: the secret NPM_TOKEN (a granular token that can write to the @strataverse scope).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: test and build only
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # the package's provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck && bun test src && bun run build
+      - run: npm publish --provenance --access public ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

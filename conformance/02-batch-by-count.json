@@ -1,0 +1,22 @@
+{
+  "name": "cuts the batches by the number of events",
+  "options": {
+    "maxBatchEvents": 100
+  },
+  "track": [
+    {
+      "event": "tick",
+      "repeat": 250
+    }
+  ],
+  "expect": {
+    "requests": 3,
+    "batchSizes": [
+      100,
+      100,
+      50
+    ],
+    "sent": 250,
+    "dropped": 0
+  }
+}

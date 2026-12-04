@@ -1,0 +1,24 @@
+{
+  "name": "does not insist on a refused key",
+  "responses": [
+    {
+      "status": 401
+    }
+  ],
+  "track": [
+    {
+      "event": "a"
+    },
+    {
+      "event": "b"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      2
+    ],
+    "sent": 0,
+    "dropped": 2
+  }
+}

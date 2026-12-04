@@ -1,0 +1,22 @@
+{
+  "name": "keeps the id and the moment the application gave",
+  "track": [
+    {
+      "event": "a",
+      "id": "order-77",
+      "timestamp": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      1
+    ],
+    "sent": 1,
+    "dropped": 0,
+    "first": {
+      "id": "order-77",
+      "timestamp": "2026-11-20T10:00:00.000Z"
+    }
+  }
+}

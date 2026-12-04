@@ -1,0 +1,72 @@
+{
+  "name": "logs are sampled by level: a line with a trace follows it, and levels not listed are sent whole",
+  "options": {
+    "logs": {
+      "sample": {
+        "debug": 0.5,
+        "trace": 0
+      }
+    }
+  },
+  "log": [
+    {
+      "level": "debug",
+      "message": "kept trace",
+      "context": {
+        "traceId": "0af7651916cd43dd8448eb211c80319c",
+        "spanId": "00f067aa0ba902b7"
+      }
+    },
+    {
+      "level": "debug",
+      "message": "left trace",
+      "context": {
+        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "spanId": "00f067aa0ba902b7"
+      }
+    },
+    {
+      "level": "trace",
+      "message": "never",
+      "repeat": 5
+    },
+    {
+      "level": "info",
+      "message": "whole",
+      "context": {
+        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "spanId": "00f067aa0ba902b7"
+      }
+    },
+    {
+      "level": "error",
+      "message": "also whole"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      3
+    ],
+    "sent": 3,
+    "dropped": 0,
+    "messages": [
+      "kept trace",
+      "whole",
+      "also whole"
+    ],
+    "items": [
+      {
+        "attributes": {
+          "sampling.rate": 0.5
+        }
+      },
+      {
+        "attributes": {}
+      },
+      {
+        "attributes": {}
+      }
+    ]
+  }
+}

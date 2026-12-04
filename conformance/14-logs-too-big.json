@@ -1,0 +1,26 @@
+{
+  "name": "a log line over 32 KB is refused before sending",
+  "log": [
+    {
+      "level": "info",
+      "message": "big",
+      "padBytes": 1000,
+      "padFields": 40
+    },
+    {
+      "level": "info",
+      "message": "small"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      1
+    ],
+    "sent": 1,
+    "dropped": 1,
+    "messages": [
+      "small"
+    ]
+  }
+}

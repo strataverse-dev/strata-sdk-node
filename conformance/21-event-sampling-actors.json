@@ -1,0 +1,215 @@
+{
+  "name": "the same actors are kept at each rate by every SDK",
+  "eventSampling": [
+    {
+      "actor": "user-1",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "user-1",
+      "rate": 0.5,
+      "sampled": false
+    },
+    {
+      "actor": "user-1",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "user-1",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "user-2",
+      "rate": 0.9,
+      "sampled": false
+    },
+    {
+      "actor": "user-2",
+      "rate": 0.5,
+      "sampled": false
+    },
+    {
+      "actor": "user-2",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "user-2",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "user-3",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "user-3",
+      "rate": 0.5,
+      "sampled": false
+    },
+    {
+      "actor": "user-3",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "user-3",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "user-4",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "user-4",
+      "rate": 0.5,
+      "sampled": true
+    },
+    {
+      "actor": "user-4",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "user-4",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "user-5",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "user-5",
+      "rate": 0.5,
+      "sampled": false
+    },
+    {
+      "actor": "user-5",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "user-5",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "user-6",
+      "rate": 0.9,
+      "sampled": false
+    },
+    {
+      "actor": "user-6",
+      "rate": 0.5,
+      "sampled": false
+    },
+    {
+      "actor": "user-6",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "user-6",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "42",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "42",
+      "rate": 0.5,
+      "sampled": true
+    },
+    {
+      "actor": "42",
+      "rate": 0.1,
+      "sampled": true
+    },
+    {
+      "actor": "42",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "maria@exemplo.com",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "maria@exemplo.com",
+      "rate": 0.5,
+      "sampled": true
+    },
+    {
+      "actor": "maria@exemplo.com",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "maria@exemplo.com",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "São João 🎉",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "São João 🎉",
+      "rate": 0.5,
+      "sampled": true
+    },
+    {
+      "actor": "São João 🎉",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "São João 🎉",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "",
+      "rate": 0.9,
+      "sampled": true
+    },
+    {
+      "actor": "",
+      "rate": 0.5,
+      "sampled": false
+    },
+    {
+      "actor": "",
+      "rate": 0.1,
+      "sampled": false
+    },
+    {
+      "actor": "",
+      "rate": 0.01,
+      "sampled": false
+    },
+    {
+      "actor": "user-2",
+      "rate": 1,
+      "sampled": true
+    },
+    {
+      "actor": "42",
+      "rate": 0,
+      "sampled": false
+    }
+  ]
+}

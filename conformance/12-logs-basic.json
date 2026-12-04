@@ -1,0 +1,33 @@
+{
+  "name": "log lines go to /v1/logs in order, with their level",
+  "log": [
+    {
+      "level": "info",
+      "message": "a"
+    },
+    {
+      "level": "error",
+      "message": "b",
+      "service": "api",
+      "attributes": {
+        "order": 1
+      }
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      2
+    ],
+    "sent": 2,
+    "dropped": 0,
+    "messages": [
+      "a",
+      "b"
+    ],
+    "first": {
+      "level": "info",
+      "message": "a"
+    }
+  }
+}

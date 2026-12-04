@@ -1,0 +1,98 @@
+{
+  "name": "the same trace ids are kept at each rate, by the SDKs and by the server",
+  "sampling": [
+    {
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "rate": 1,
+      "sampled": true
+    },
+    {
+      "traceId": "4bf92f3577b34da6a3ffffffffffffff",
+      "rate": 1,
+      "sampled": true
+    },
+    {
+      "traceId": "4bf92f3577b34da6a300000000000000",
+      "rate": 0,
+      "sampled": false
+    },
+    {
+      "traceId": "4bf92f3577b34da6a300000000000000",
+      "rate": 0.5,
+      "sampled": true,
+      "traceState": "ot=th:8"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a37fffffffffffff",
+      "rate": 0.5,
+      "sampled": true,
+      "traceState": "ot=th:8"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a380000000000000",
+      "rate": 0.5,
+      "sampled": false,
+      "traceState": "ot=th:8"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a3ffffffffffffff",
+      "rate": 0.5,
+      "sampled": false,
+      "traceState": "ot=th:8"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a33fffffffffffff",
+      "rate": 0.25,
+      "sampled": true,
+      "traceState": "ot=th:c"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a340000000000000",
+      "rate": 0.25,
+      "sampled": false,
+      "traceState": "ot=th:c"
+    },
+    {
+      "traceId": "ffffffffffffffffff19999999999980",
+      "rate": 0.1,
+      "sampled": true,
+      "traceState": "ot=th:e666666666667"
+    },
+    {
+      "traceId": "00000000000000000019999999999990",
+      "rate": 0.1,
+      "sampled": false,
+      "traceState": "ot=th:e666666666667"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "rate": 0.9,
+      "sampled": true,
+      "traceState": "ot=th:199999999999a"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "rate": 0.5,
+      "sampled": false,
+      "traceState": "ot=th:8"
+    },
+    {
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "rate": 0.1,
+      "sampled": false,
+      "traceState": "ot=th:e666666666667"
+    },
+    {
+      "traceId": "5b8efff798038103d269b633813fc60c",
+      "rate": 0.5,
+      "sampled": true,
+      "traceState": "ot=th:8"
+    },
+    {
+      "traceId": "5b8efff798038103d269b633813fc60c",
+      "rate": 0.9,
+      "sampled": true,
+      "traceState": "ot=th:199999999999a"
+    }
+  ]
+}

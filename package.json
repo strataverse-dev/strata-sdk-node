@@ -1,0 +1,66 @@
+{
+  "name": "@strataverse/sdk",
+  "version": "0.1.0",
+  "description": "Send your application's events and logs to Strata: batched, never blocks, no dependencies.",
+  "keywords": [
+    "strata",
+    "analytics",
+    "events",
+    "logging",
+    "logs",
+    "observability",
+    "opentelemetry",
+    "pino",
+    "winston",
+    "serverless"
+  ],
+  "homepage": "https://github.com/strataverse-dev/strata-sdk-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strataverse-dev/strata-sdk-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/strataverse-dev/strata-sdk-node/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    },
+    "./stream": {
+      "types": "./dist/types/stream.d.ts",
+      "import": "./dist/esm/stream.js",
+      "require": "./dist/cjs/stream.cjs"
+    },
+    "./pino": {
+      "types": "./dist/types/pino.d.ts",
+      "import": "./dist/esm/pino.js",
+      "require": "./dist/cjs/pino.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test src",
+    "build": "bun scripts/build.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "5.9.3"
+  }
+}

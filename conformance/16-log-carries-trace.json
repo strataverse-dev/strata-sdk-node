@@ -1,0 +1,35 @@
+{
+  "name": "a log line carries the active trace, and nothing when there is none",
+  "log": [
+    {
+      "level": "info",
+      "message": "inside",
+      "context": {
+        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "spanId": "00f067aa0ba902b7"
+      }
+    },
+    {
+      "level": "info",
+      "message": "outside"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      2
+    ],
+    "sent": 2,
+    "dropped": 0,
+    "items": [
+      {
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "span_id": "00f067aa0ba902b7"
+      },
+      {
+        "trace_id": null,
+        "span_id": null
+      }
+    ]
+  }
+}

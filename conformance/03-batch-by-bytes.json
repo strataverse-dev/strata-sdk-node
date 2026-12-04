@@ -1,0 +1,23 @@
+{
+  "name": "cuts the batches by their size",
+  "options": {
+    "maxBatchBytes": 65536
+  },
+  "track": [
+    {
+      "event": "big",
+      "repeat": 5,
+      "padBytes": 1000,
+      "padFields": 20
+    }
+  ],
+  "expect": {
+    "requests": 2,
+    "batchSizes": [
+      3,
+      2
+    ],
+    "sent": 5,
+    "dropped": 0
+  }
+}

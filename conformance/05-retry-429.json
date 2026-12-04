@@ -1,0 +1,26 @@
+{
+  "name": "waits and tries again when told to slow down",
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "Retry-After": "0"
+      }
+    }
+  ],
+  "track": [
+    {
+      "event": "a"
+    }
+  ],
+  "expect": {
+    "requests": 2,
+    "batchSizes": [
+      1,
+      1
+    ],
+    "sent": 1,
+    "dropped": 0,
+    "sameIdsAcrossRequests": true
+  }
+}

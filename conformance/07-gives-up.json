@@ -1,0 +1,32 @@
+{
+  "name": "gives up after the last try",
+  "options": {
+    "maxRetries": 2
+  },
+  "responses": [
+    {
+      "status": 500
+    },
+    {
+      "status": 500
+    },
+    {
+      "status": 500
+    }
+  ],
+  "track": [
+    {
+      "event": "a"
+    }
+  ],
+  "expect": {
+    "requests": 3,
+    "batchSizes": [
+      1,
+      1,
+      1
+    ],
+    "sent": 0,
+    "dropped": 1
+  }
+}

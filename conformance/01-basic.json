@@ -1,0 +1,36 @@
+{
+  "name": "sends the events in order, with the id and the moment filled in",
+  "track": [
+    {
+      "event": "order_completed",
+      "actor": "customer_1",
+      "properties": {
+        "amount": 129.9,
+        "plan": "pro"
+      }
+    },
+    {
+      "event": "page_view"
+    },
+    {
+      "event": "order_completed",
+      "actor": "customer_2",
+      "properties": {
+        "amount": 10
+      }
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      3
+    ],
+    "sent": 3,
+    "dropped": 0,
+    "names": [
+      "order_completed",
+      "page_view",
+      "order_completed"
+    ]
+  }
+}

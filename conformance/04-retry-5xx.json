@@ -1,0 +1,30 @@
+{
+  "name": "tries again after a server error, with the same events",
+  "responses": [
+    {
+      "status": 500
+    },
+    {
+      "status": 503
+    }
+  ],
+  "track": [
+    {
+      "event": "a"
+    },
+    {
+      "event": "b"
+    }
+  ],
+  "expect": {
+    "requests": 3,
+    "batchSizes": [
+      2,
+      2,
+      2
+    ],
+    "sent": 2,
+    "dropped": 0,
+    "sameIdsAcrossRequests": true
+  }
+}

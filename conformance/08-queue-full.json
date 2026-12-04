@@ -1,0 +1,47 @@
+{
+  "name": "a full queue drops the oldest and counts them",
+  "options": {
+    "maxQueue": 5
+  },
+  "track": [
+    {
+      "event": "e0"
+    },
+    {
+      "event": "e1"
+    },
+    {
+      "event": "e2"
+    },
+    {
+      "event": "e3"
+    },
+    {
+      "event": "e4"
+    },
+    {
+      "event": "e5"
+    },
+    {
+      "event": "e6"
+    },
+    {
+      "event": "e7"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      5
+    ],
+    "sent": 5,
+    "dropped": 3,
+    "names": [
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ]
+  }
+}

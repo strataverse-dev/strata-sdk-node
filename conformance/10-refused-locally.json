@@ -1,0 +1,27 @@
+{
+  "name": "an event the ingestion would refuse never leaves",
+  "track": [
+    {
+      "event": "no spaces allowed"
+    },
+    {
+      "event": "huge",
+      "padBytes": 1000,
+      "padFields": 40
+    },
+    {
+      "event": "fine"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      1
+    ],
+    "sent": 1,
+    "dropped": 2,
+    "names": [
+      "fine"
+    ]
+  }
+}

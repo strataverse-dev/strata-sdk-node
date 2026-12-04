@@ -1,0 +1,110 @@
+{
+  "name": "a log line is OpenTelemetry's LogRecord, grouped by service, with its id in log.record.uid",
+  "log": [
+    {
+      "level": "error",
+      "message": "payment failed",
+      "service": "api",
+      "timestamp": "2026-01-02T03:04:05.006Z",
+      "context": {
+        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "spanId": "00f067aa0ba902b7"
+      },
+      "attributes": {
+        "order": 8412,
+        "total": 9.5,
+        "paid": false,
+        "items": [
+          "a",
+          2
+        ],
+        "user": {
+          "plan": "pro"
+        },
+        "coupon": null
+      }
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      1
+    ],
+    "sent": 1,
+    "dropped": 0,
+    "resource": {
+      "attributes": [
+        {
+          "key": "service.name",
+          "value": {
+            "stringValue": "api"
+          }
+        }
+      ]
+    },
+    "record": {
+      "timeUnixNano": "1767323045006000000",
+      "severityNumber": 17,
+      "severityText": "ERROR",
+      "body": {
+        "stringValue": "payment failed"
+      },
+      "attributes": [
+        {
+          "key": "order",
+          "value": {
+            "intValue": "8412"
+          }
+        },
+        {
+          "key": "total",
+          "value": {
+            "doubleValue": 9.5
+          }
+        },
+        {
+          "key": "paid",
+          "value": {
+            "boolValue": false
+          }
+        },
+        {
+          "key": "items",
+          "value": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "a"
+                },
+                {
+                  "intValue": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "user",
+          "value": {
+            "kvlistValue": {
+              "values": [
+                {
+                  "key": "plan",
+                  "value": {
+                    "stringValue": "pro"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "coupon",
+          "value": {}
+        }
+      ],
+      "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "spanId": "00f067aa0ba902b7"
+    }
+  }
+}

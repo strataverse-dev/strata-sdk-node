@@ -1,0 +1,64 @@
+{
+  "name": "events are sampled by name and actor, and say their rate; names not listed are sent whole",
+  "options": {
+    "events": {
+      "sample": {
+        "page_view": 0.5,
+        "noise": 0
+      }
+    }
+  },
+  "track": [
+    {
+      "event": "page_view",
+      "actor": "user-4"
+    },
+    {
+      "event": "page_view",
+      "actor": "user-1"
+    },
+    {
+      "event": "page_view",
+      "actor": "42"
+    },
+    {
+      "event": "noise",
+      "actor": "42",
+      "repeat": 3
+    },
+    {
+      "event": "noise"
+    },
+    {
+      "event": "signup",
+      "actor": "user-1"
+    }
+  ],
+  "expect": {
+    "requests": 1,
+    "batchSizes": [
+      3
+    ],
+    "sent": 3,
+    "dropped": 0,
+    "names": [
+      "page_view",
+      "page_view",
+      "signup"
+    ],
+    "items": [
+      {
+        "actor": "user-4",
+        "sample_rate": 0.5
+      },
+      {
+        "actor": "42",
+        "sample_rate": 0.5
+      },
+      {
+        "actor": "user-1",
+        "sample_rate": null
+      }
+    ]
+  }
+}

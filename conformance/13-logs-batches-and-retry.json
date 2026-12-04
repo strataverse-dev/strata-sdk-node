@@ -1,0 +1,28 @@
+{
+  "name": "log lines are batched and retried like events",
+  "options": {
+    "maxBatchEvents": 2
+  },
+  "responses": [
+    {
+      "status": 503
+    }
+  ],
+  "log": [
+    {
+      "level": "warn",
+      "message": "again",
+      "repeat": 3
+    }
+  ],
+  "expect": {
+    "requests": 3,
+    "batchSizes": [
+      2,
+      2,
+      1
+    ],
+    "sent": 3,
+    "dropped": 0
+  }
+}

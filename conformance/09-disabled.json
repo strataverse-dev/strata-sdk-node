@@ -1,0 +1,17 @@
+{
+  "name": "disabled, nothing leaves",
+  "options": {
+    "disabled": true
+  },
+  "track": [
+    {
+      "event": "a"
+    }
+  ],
+  "expect": {
+    "requests": 0,
+    "batchSizes": [],
+    "sent": 0,
+    "dropped": 0
+  }
+}
